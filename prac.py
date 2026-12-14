@@ -1,19 +1,12 @@
-def find_two_numbers(nums,target):
+def clean(names):
+
     left = 0
-    right = len(nums) -1
+    for right in range(1,len(names)):
+        if names[right] != names[left]:
+            left = left + 1 
+            names[left] = names[right]
+    return names[:left +1]
 
-    while right > left:
-        total = nums[left] + nums[right]
-
-        if total == target:
-            return [nums[left], nums[right]]
-        elif total < target:
-            left += 1
-        else:
-            right -= 1
-    return []
-
-numbers = [1,3,5,6,8,11]
-target = 14
-result = find_two_numbers(numbers, target)
-print(result)
+names = ["John", "John", "Mary", "Mary", "Mary", "Steve", "Steve"]
+count = clean(names)
+print(count)
